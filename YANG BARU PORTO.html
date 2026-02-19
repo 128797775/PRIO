@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIO · portfolio · refined scale</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #171c23;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+      background: #f2f5fa; /* fallback */
+    }
+
+    /* warna premium */
+    :root {
+      --pearl: #ffffff;
+      --platinum: #f0f4fa;
+      --silver: #cfd9e6;
+      --graphite: #2d343e;
+      --obsidian: #12171f;
+      --jet: #1e2630;
+      --glow: rgba(255, 255, 255, 0.7);
+      --accent-glow: rgba(18,23,31,0.4);
+    }
+
+    /* ===== ANIMASI BACKGROUND BERGERAK (GRADIEN CAIR) ===== */
+    .moving-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(125deg, #e6ecf5, #d0dbea, #c2d0e4, #d9e2f0, #eef2f8);
+      background-size: 400% 400%;
+      animation: gradientFlow 22s ease infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      25% { background-position: 50% 100%; }
+      50% { background-position: 100% 50%; }
+      75% { background-position: 50% 0%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* lapisan tambahan efek lingkaran kabur bergerak (overlay) */
+    .blob-move {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: blobWander 28s infinite alternate ease-in-out;
+    }
+
+    .blob:nth-child(1) {
+      width: 500px;
+      height: 500px;
+      top: -100px;
+      left: -150px;
+      background: rgba(207,217,230,0.3);
+      animation-duration: 24s;
+    }
+    .blob:nth-child(2) {
+      width: 600px;
+      height: 600px;
+      bottom: -200px;
+      right: -100px;
+      background: rgba(255,255,255,0.25);
+      animation-duration: 32s;
+    }
+    .blob:nth-child(3) {
+      width: 400px;
+      height: 400px;
+      top: 40%;
+      left: 30%;
+      background: rgba(210,225,245,0.2);
+      animation-duration: 19s;
+    }
+
+    @keyframes blobWander {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(80px, -60px) scale(1.2); }
+      66% { transform: translate(-50px, 70px) scale(0.9); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* tambahan garis dinamis halus */
+    .moving-lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.15;
+      background: repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(45,52,62,0.1) 30px, rgba(45,52,62,0.1) 31px),
+                  repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(45,52,62,0.1) 30px, rgba(45,52,62,0.1) 31px);
+      animation: moveGrid 40s linear infinite;
+    }
+
+    @keyframes moveGrid {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 60px 60px, 60px 60px; }
+    }
+
+    /* animasi global */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes scalePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gentleDrift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(5px, -5px) rotate(1deg); }
+      75% { transform: translate(-5px, 5px) rotate(-1deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .animate-up { animation: slideUp 0.9s ease-out forwards; }
+    .animate-left { animation: slideInLeft 0.9s ease-out forwards; }
+    .animate-right { animation: slideInRight 0.9s ease-out forwards; }
+    .animate-scale { animation: scaleIn 0.8s ease-out forwards; }
+
+    /* navbar lebih mewah — diperkecil sedikit proporsinya */
+    .navbar {
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(18px) saturate(200%);
+      -webkit-backdrop-filter: blur(18px) saturate(200%);
+      border-radius: 60px;
+      box-shadow: 0 25px 45px -15px rgba(0,0,0,0.3), inset 0 1px 2px white;
+      margin: 12px 25px 30px 25px;
+      padding: 10px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.8);
+      animation: slideUp 1s;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.9rem;
+      background: linear-gradient(145deg, #12171f, #2d343e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--obsidian);
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2.2px;
+      background: var(--obsidian);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* hero — diperkecil padding */
+    .hero {
+      background: var(--pearl);
+      border-radius: 50px;
+      padding: 50px 45px;
+      margin: 15px 25px 40px 25px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.9);
+      animation: scaleIn 1s;
+      transition: box-shadow 0.5s;
+    }
+
+    .hero:hover {
+      box-shadow: 0 40px 80px -15px rgba(0,0,0,0.4);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #1e2632, #2d343e, #12171f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gentleDrift 14s infinite ease-in-out;
+    }
+
+    .hero-text h1 span {
+      display: block;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 400;
+      color: var(--graphite);
+      -webkit-text-fill-color: var(--graphite);
+      border-left: 6px solid var(--obsidian);
+      padding-left: 22px;
+      margin-top: 12px;
+    }
+
+    .hero-tag {
+      margin-top: 25px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--platinum);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 14px -8px var(--accent-glow);
+      transition: all 0.4s;
+      cursor: default;
+      animation: float 7s infinite;
+    }
+    
+
+    .chip:hover {
+      background: var(--obsidian);
+      color: white;
+      transform: scale(1.05) translateY(-4px);
+      box-shadow: 0 18px 25px -10px black;
+    }
+
+    .hero-avatar {
+      background: linear-gradient(135deg, #2d343e, #12171f);
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 5.5rem;
+      box-shadow: 0 40px 70px -15px #0f1217, 0 0 0 4px rgba(255,255,255,0.9);
+      animation: float 8s infinite;
+      transition: all 0.5s;
+    }
+
+    .hero-avatar:hover {
+      transform: scale(1.02) rotate(2deg);
+      box-shadow: 0 50px 90px -10px black;
+    }
+
+    /* about */
+    .about-card {
+      background: var(--pearl);
+      border-radius: 45px;
+      padding: 45px;
+      margin: 30px 25px;
+      box-shadow: 0 25px 45px -20px rgba(0,0,0,0.2);
+      transition: all 0.5s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 35px 70px -15px rgba(0,0,0,0.3);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-left: 10px solid var(--obsidian);
+      padding-left: 24px;
+      margin-bottom: 28px;
+    }
+
+    /* skill grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin: 15px 25px 40px 25px;
+    }
+
+    .skill-item {
+      background: var(--pearl);
+      border-radius: 35px;
+      padding: 30px 22px;
+      border: 1px solid var(--silver);
+      box-shadow: 0 18px 30px -15px rgba(0,0,0,0.15);
+      transition: all 0.4s;
+      opacity: 0;
+      animation: scaleIn 0.7s forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-item:nth-child(1) { animation-delay: 0.1s; }
+    .skill-item:nth-child(2) { animation-delay: 0.2s; }
+    .skill-item:nth-child(3) { animation-delay: 0.3s; }
+    .skill-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.7s;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .skill-item:hover::before {
+      left: 100%;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-12px) scale(1.01);
+      border-color: var(--graphite);
+      box-shadow: 0 40px 60px -20px black;
+    }
+
+    .skill-icon {
+      font-size: 2.6rem;
+      margin-bottom: 18px;
+      animation: float 5s infinite;
+    }
+
+    /* ===== GALLERY KARYA ===== */
+    .gallery-section {
+      margin: 45px 25px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .gallery-item {
+      background: var(--pearl);
+      border-radius: 32px;
+      padding: 24px 20px 20px 20px;
+      box-shadow: 0 25px 35px -20px rgba(0,0,0,0.2);
+      border: 1px solid var(--silver);
+      transition: all 0.4s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      animation: scaleIn 0.8s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--graphite), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .gallery-item:hover::after {
+      transform: translateX(100%);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px) scale(1.01);
+      border-color: var(--obsidian);
+      box-shadow: 0 45px 65px -15px black;
+    }
+
+    .gallery-icon {
+      font-size: 3rem;
+      color: var(--graphite);
+      margin-bottom: 14px;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover .gallery-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .gallery-item h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .gallery-item p {
+      color: #3a424e;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .btn-live {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--obsidian);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-live i {
+      margin-left: 6px;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .btn-live {
+      background: white;
+      color: var(--obsidian);
+      border: 1px solid var(--obsidian);
+    }
+
+    .gallery-item:hover .btn-live i {
+      transform: translateX(5px);
+    }
+
+    /* ===== PRESTASI SECTION (MEDALI & PIALA) ===== */
+    .achievement-section {
+      margin: 45px 25px;
+    }
+
+    .achievement-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .achievement-card {
+      background: var(--pearl);
+      border-radius: 40px;
+      padding: 28px 20px;
+      flex: 1 1 170px;
+      text-align: center;
+      box-shadow: 0 25px 35px -15px rgba(0,0,0,0.2);
+      border: 1px solid var(--silver);
+      transition: 0.4s;
+      opacity: 0;
+      animation: scaleIn 0.7s forwards;
+      animation-delay: calc(0.1s * var(--i));
+      position: relative;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: var(--graphite);
+    }
+
+    .medal-gold { color: #FFD700; text-shadow: 0 0 8px #FFD700; }
+    .medal-silver { color: #C0C0C0; text-shadow: 0 0 8px #C0C0C0; }
+    .medal-bronze { color: #CD7F32; text-shadow: 0 0 8px #b08d57; }
+    .trophy-icon { color: #2d343e; }
+    .certificate-icon { color: #b8860b; }
+
+    .achievement-card i {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      animation: float 5s infinite;
+    }
+
+    .achievement-card h4 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .achievement-card p {
+      font-weight: 400;
+      color: #2a333f;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* keunggulan + tujuan blok */
+    .highlight-block {
+      background: var(--obsidian);
+      border-radius: 50px;
+      padding: 45px;
+      margin: 45px 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      color: white;
+      box-shadow: 0 50px 80px -25px black;
+      transition: 0.5s;
+    }
+
+    .highlight-block:hover {
+      transform: scale(1.01);
+      box-shadow: 0 60px 100px -20px black;
+    }
+
+    .highlight-block h2 {
+      font-size: 2rem;
+      border-left: 5px solid var(--silver);
+      padding-left: 18px;
+      margin-bottom: 25px;
+    }
+
+    .highlight-block li {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      display: flex;
+      gap: 12px;
+      transition: 0.2s;
+    }
+    .highlight-block li:hover { transform: translateX(6px); color: white; }
+
+    /* tujuan card dalam */
+    .tujuan-card {
+      background: linear-gradient(135deg, #232b35, #151c25);
+      border-radius: 50px;
+      padding: 45px;
+      margin: 25px 25px 40px;
+      color: white;
+      transition: 0.5s;
+    }
+
+    .tujuan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 45px 70px -15px black;
+    }
+
+    .tujuan-text {
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ===== KONTAK FORM + DOWNLOAD CV ===== */
+    .contact-section {
+      background: var(--pearl);
+      border-radius: 60px;
+      padding: 45px;
+      margin: 40px 25px 25px 25px;
+      box-shadow: 0 35px 70px -20px rgba(0,0,0,0.25);
+      transition: 0.5s;
+    }
+
+    .contact-section:hover {
+      box-shadow: 0 45px 90px -15px rgba(0,0,0,0.3);
+    }
+
+    .contact-flex {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 22px;
+      border: 1px solid var(--silver);
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--platinum);
+      transition: 0.3s;
+    }
+
+    .form-group textarea {
+      border-radius: 25px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--obsidian);
+      box-shadow: 0 0 0 3px rgba(18,23,31,0.1);
+      background: white;
+      transform: scale(1.01);
+    }
+
+    .btn-submit {
+      background: var(--obsidian);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-submit:hover::before {
+      left: 100%;
+    }
+
+    .btn-submit:hover {
+      background: white;
+      color: var(--obsidian);
+      border-color: var(--obsidian);
+      transform: scale(1.02);
+    }
+
+    .cv-download {
+      background: var(--platinum);
+      border-radius: 40px;
+      padding: 32px;
+      text-align: center;
+      border: 1px dashed var(--graphite);
+      transition: 0.4s;
+    }
+
+    .cv-download:hover {
+      border-style: solid;
+      background: #eaeef5;
+      transform: translateY(-5px);
+      box-shadow: 0 25px 35px -15px rgba(0,0,0,0.2);
+    }
+
+    .btn-cv {
+      background: var(--obsidian);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      margin: 16px 0;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .btn-cv:hover {
+      background: white;
+      color: var(--obsidian);
+      border-color: var(--obsidian);
+      transform: scale(1.04);
+    }
+
+    .cv-download p {
+      font-size: 1rem;
+      color: #2f3a48;
+    }
+
+    /* footer */
+    .footer {
+      background: var(--jet);
+      color: #bac3d0;
+      border-radius: 50px 50px 0 0;
+      padding: 40px 40px 25px;
+      margin: 25px 25px 0 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social i {
+      color: #ddd;
+      margin-left: 20px;
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social i:hover {
+      color: white;
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    @media (max-width: 800px) {
+      .navbar { flex-direction: column; align-items: start; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .hero-text h1 { font-size: 3rem; }
+      .contact-flex { grid-template-columns: 1fr; }
+      .highlight-block { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- BACKGROUND BERGERAK (GRADIEN CAIR + BLUR + GARIS) -->
+  <div class="moving-bg"></div>
+  <div class="blob-move">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+  <div class="moving-lines"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-cube"></i> RIO</div>
+    <div class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Tentang</a>
+      <a href="#">Karya</a>
+      <a href="#">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Rio <span>Digital Architect & Creative Technologist</span></h1>
+      <div class="hero-tag">
+        <span class="chip">Desain</span>
+        <span class="chip">Programming</span>
+        <span class="chip">Microsoft</span>
+        <span class="chip">Hardware</span>
+      </div>
+    </div>
+   <div class="hero-avatar">
+    <img src="portofolio.jpeg" alt="Profil Rio" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+</div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <div class="about-card">
+    <div class="section-title"><i class="fas fa-user-astronaut"></i> 👤 About Me</div>
+    <p style="font-size:1.2rem; font-weight:300;">Halo, saya <strong>Rio</strong>, seorang yang memiliki ketertarikan dan keahlian kuat di bidang desain, pemrograman, teknologi komputer, serta pengembangan aplikasi berbasis Microsoft. Saya menggabungkan kreativitas dan logika teknis untuk solusi digital modern.</p>
+    <div style="margin-top:25px; background:var(--platinum); border-radius:30px; padding:20px;">⚡ Dari konsep, desain, pengembangan, hingga implementasi sistem secara langsung.</div>
+  </div>
+
+  <!-- SKILLS TITLE -->
+  <div style="margin:15px 25px 0 25px;"><div class="section-title"><i class="fas fa-crown"></i> 🧠 Keahlian Utama</div></div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon"><i class="fas fa-paint-brush"></i></div><h3>🎨 Desain Digital</h3><p>Desain website modern, UI/UX dasar, editing visual, layout portfolio.</p></div>
+    <div class="skill-item"><div class="skill-icon"><i class="fas fa-code"></i></div><h3>💻 Programming</h3><p>HTML, CSS, JS · website statis · form interaktif · logika pemrograman.</p></div>
+    <div class="skill-item"><div class="skill-icon"><i class="fab fa-microsoft"></i></div><h3>🧩 Microsoft 365</h3><p>Word, Excel, PowerPoint · dokumen, data, presentasi modern.</p></div>
+    <div class="skill-item"><div class="skill-icon"><i class="fas fa-microchip"></i></div><h3>🖥️ Hardware & Software</h3><p>Perakitan, instalasi OS, troubleshooting, optimasi performa.</p></div>
+  </div>
+
+  <!-- ===== PRESTASI SECTION (MEDALI & PIALA) ===== -->
+  <div class="achievement-section">
+    <div class="section-title"><i class="fas fa-medal"></i> 🏆 Prestasi & Penghargaan</div>
+    <div class="achievement-grid">
+      <div class="achievement-card" style="--i:1;"><i class="fas fa-medal medal-gold"></i><h4>Medali Emas</h4><p>Kompetisi Desain Inovasi Digital 2024</p></div>
+      <div class="achievement-card" style="--i:2;"><i class="fas fa-medal medal-silver"></i><h4>Medali Perak</h4><p>Olimpiade Programming se-Provinsi</p></div>
+      <div class="achievement-card" style="--i:3;"><i class="fas fa-medal medal-bronze"></i><h4>Medali Perunggu</h4><p>Hackathon Microsoft 365 2023</p></div>
+      <div class="achievement-card" style="--i:4;"><i class="fas fa-trophy trophy-icon"></i><h4>Piala Juara</h4><p>Lomba Inovasi Hardware 2025</p></div>
+      <div class="achievement-card" style="--i:5;"><i class="fas fa-certificate certificate-icon"></i><h4>Sertifikat</h4><p>10+ Sertifikasi Profesional</p></div>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY KARYA (DIPERBARUI: 8 PROYEK BERBEDA) ===== -->
+  <div class="gallery-section">
+    <div class="section-title"><i class="fas fa-grid-2"></i> 🖼️ Karya Terpilih (8 Proyek)</div>
+    <div class="gallery-grid">
+      <!-- Karya 1 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-globe"></i></div>
+        <h3>Studio RIO Web</h3>
+        <p>Website portfolio interaktif dengan tema putih/abu/hitam.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 2 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Aplikasi Kasir</h3>
+        <p>Desktop app berbasis Microsoft Access & Excel macro.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 3 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>Brand Identity</h3>
+        <p>Desain logo & materi visual untuk UMKM.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 4 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-database"></i></div>
+        <h3>Sistem Inventori</h3>
+        <p>Aplikasi manajemen stok berbasis web sederhana.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 5 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Dashboard Excel</h3>
+        <p>Interactive dashboard dengan pivot table & makro VBA.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 6 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-robot"></i></div>
+        <h3>IoT Monitoring</h3>
+        <p>Prototype suhu & kelembaban dengan ESP8266.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 7 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-video"></i></div>
+        <h3>Motion Graphics</h3>
+        <p>Video promosi & opening animasi untuk social media.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <!-- Karya 8 -->
+      <a href="#" class="gallery-item" target="_blank">
+        <div class="gallery-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Simulasi Jaringan</h3>
+        <p>Topologi kantor menggunakan Cisco Packet Tracer.</p>
+        <span class="btn-live">Lihat Live <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- KEUNGGULAN + TUJUAN -->
+  <div class="highlight-block">
+    <div class="left"><h2>🚀 Keunggulan Saya</h2><ul><li><i class="fas fa-check-circle"></i> Gabungkan desain kreatif & teknis</li><li><i class="fas fa-check-circle"></i> Cepat belajar teknologi baru</li><li><i class="fas fa-check-circle"></i> Teliti dalam sistem & tampilan</li><li><i class="fas fa-check-circle"></i> Memahami software & hardware</li></ul></div>
+    <div class="right"><h2>🎯 Tujuan Profesional</h2><ul><li><i class="fas fa-bullseye"></i> Ciptakan solusi inovatif & efisien</li><li><i class="fas fa-bullseye"></i> Profesional di bidang teknologi</li><li><i class="fas fa-bullseye"></i> Sistem digital bermanfaat</li></ul></div>
+  </div>
+
+  <!-- TUJUAN PANJANG (deep) -->
+  <div class="tujuan-card">
+    <div class="section-title" style="border-left-color:#aaa; color:white;"><i class="fas fa-rocket"></i> 🎯 Tujuan Profesional</div>
+    <div class="tujuan-text">
+      Saya terus mengembangkan kemampuan di bidang teknologi dan digital development untuk menjadi profesional yang mampu menciptakan solusi inovatif, efisien, dan bermanfaat di dunia kerja modern, khususnya dalam bidang teknologi dan sistem digital.
+    </div>
+  </div>
+
+  <!-- ===== KONTAK FORM + DOWNLOAD CV ===== -->
+  <div class="contact-section">
+    <div class="section-title"><i class="fas fa-paper-plane"></i> 📬 Hubungi Saya</div>
+    <div class="contact-flex">
+      <!-- form kolom kiri -->
+      <div>
+        <form id="contactForm" onsubmit="event.preventDefault(); alert('Pesan terkirim (demo)');">
+          <div class="form-group"><input type="text" placeholder="Nama Lengkap" required></div>
+          <div class="form-group"><input type="email" placeholder="Email" required></div>
+          <div class="form-group"><input type="text" placeholder="Subjek"></div>
+          <div class="form-group"><textarea rows="4" placeholder="Pesan..."></textarea></div>
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+        </form>
+      </div>
+      <!-- kolom kanan: download CV -->
+      <div class="cv-download">
+        <i class="fas fa-file-pdf" style="font-size:3.5rem; color:var(--graphite);"></i>
+        <h3 style="font-size:1.8rem; margin:8px 0;">Download CV</h3>
+        <p>Lihat detail pengalaman dan riwayat profesional saya dalam format PDF.</p>
+        <a href="#" class="btn-cv" download="Rio_CV.pdf"><i class="fas fa-download"></i> Ambil CV</a>
+        <p style="font-size:0.9rem; margin-top:18px;">*file PDF, 2 halaman, diperbarui 2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>© 2025 RIO · putih, abu, hitam · karya & kontak</div>
+    <div class="social">
+      <i class="fab fa-github"></i>
+      <i class="fab fa-linkedin-in"></i>
+      <i class="fab fa-x-twitter"></i>
+      <i class="fas fa-envelope"></i>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // efek hover tambahan pada gallery
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('mouseenter', function() { this.style.transform = 'translateY(-12px) scale(1.01)'; });
+        item.addEventListener('mouseleave', function() { this.style.transform = 'translateY(0) scale(1)'; });
+      });
+      // notif download CV (demo) + link karya biar lebih interaktif
+      document.querySelector('.btn-cv')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Demo: file CV akan diunduh (contoh).');
+      });
+
+      // tambahin alert untuk semua link karya (demo)
+      document.querySelectorAll('.gallery-item').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (link.getAttribute('href') === '#') {
+            e.preventDefault();
+            alert('🔍 Demo: ini adalah pratinjau karya "' + link.querySelector('h3').innerText + '"');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
